@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { Input } from "../../../shared/ui/input";
+import { Input } from "@/shared/ui/input";
 import type { FieldConfigOf, FieldViewProps } from "../types";
 
 const TextField = ({

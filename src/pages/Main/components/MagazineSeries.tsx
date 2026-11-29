@@ -1,5 +1,5 @@
 import { Typography } from "@shared";
-import Compass from "../../../features/Compass";
+import { Compass } from "@features";
 
 const MagazineSeries = () => {
     return (

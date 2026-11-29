@@ -1,1 +1,1 @@
-export { getConfig } from "./getConfig";
+export { getConfig, mockIssuesTableConfig } from "./getConfig";

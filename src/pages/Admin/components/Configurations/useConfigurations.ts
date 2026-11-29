@@ -11,7 +11,7 @@ const treeItems: TreeItem[] = configurationFolders.map(({ id, title, files }) =>
 }));
 
 export const useConfigurations = () => {
-    const [activeId, setActiveId] = useState<string | null>(files[0]?.id ?? null);
+    const [activeId, setActiveId] = useState<string | null>("issues");
     const [expandedIds, setExpandedIds] = useState(configurationFolders.map(({ id }) => id));
     const [drafts, setDrafts] = useState<Record<string, string>>(() =>
         Object.fromEntries(files.map(({ id, content }) => [id, content])),
@@ -20,7 +20,7 @@ export const useConfigurations = () => {
 
     const activeFile = files.find(({ id }) => id === activeId);
     const activeFolder = configurationFolders.find(({ files }) => files.some(({ id }) => id === activeId));
-    const content = activeFile ? drafts[activeFile.id] : "";
+    const content = activeFile ? drafts[activeFile.id] ?? activeFile.content : "";
 
     const handleContentChange = (value: string) => {
         if (!activeFile) return;

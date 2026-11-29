@@ -4,11 +4,12 @@ import { FormConfigSchema, TableFormConfigSchema } from "../../features/monaco";
 import type { FormConfig, TableFormConfig } from "../../features/monaco";
 
 type LinkedForms = {
-    [Key in keyof TableFormConfig["links"]]: FormConfig;
+    [Key in keyof NonNullable<TableFormConfig["links"]>]?: FormConfig;
 };
 
-export type TableFormQueryResult = LinkedForms & {
+export type TableFormQueryResult = {
     table: Omit<TableFormConfig, "links">;
+    forms?: LinkedForms;
 };
 
 export const useTableFormConfig = (instanceId: string) => {
@@ -19,15 +20,20 @@ export const useTableFormConfig = (instanceId: string) => {
             const config = await getConfig(instanceId, signal);
             const { links, ...table } = TableFormConfigSchema.parse(config);
 
-            const formEntries = await Promise.all(
-                Object.entries(links).map(async ([key, reference]) => {
-                    const config = await getConfig(reference, signal);
-                    return [key, FormConfigSchema.parse(config)];
-                }),
-            );
+            if (!links) return { table };
 
-            const forms = Object.fromEntries(formEntries) as LinkedForms;
-            return { ...forms, table };
+            const getLinkedForm = async (reference?: string) => {
+                if (!reference) return undefined;
+                const config = await getConfig(reference, signal);
+                return FormConfigSchema.parse(config);
+            };
+
+            const [newForm, editForm] = await Promise.all([
+                getLinkedForm(links.new_form),
+                getLinkedForm(links.form_edit),
+            ]);
+
+            return { table, forms: { new_form: newForm, form_edit: editForm } };
         },
     });
 };

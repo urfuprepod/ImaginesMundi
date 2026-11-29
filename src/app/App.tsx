@@ -5,7 +5,6 @@ import {
     QueryClientProvider,
 } from "@tanstack/react-query";
 import 'react-tippy/dist/tippy.css'
-import { ConfirmModal } from "@features";
 import type { RouterConfig } from "../features/monaco";
 
 const App = ({ routeConfig }: { routeConfig: RouterConfig }) => {
@@ -20,7 +19,6 @@ const App = ({ routeConfig }: { routeConfig: RouterConfig }) => {
                 </div>
                 <Footer />
             </div>
-            <ConfirmModal />
         </QueryClientProvider>
     );
 };

@@ -18,11 +18,13 @@ const FileSystemButton: FC<Props> = (props) => {
         <>
             <Tooltip id={id} style={{ fontSize: "1.25rem" }} />
             <button
+                type="button"
+                aria-label={hint}
                 data-tooltip-id={id}
                 data-tooltip-content={hint}
                 onClick={onClick}
                 disabled={isDisabled}
-                className="cursor-pointer duration-150 hover:scale-[1.2] transition-transform"
+                className="cursor-pointer transition-transform duration-150 enabled:hover:scale-[1.2] disabled:cursor-default disabled:opacity-40"
             >
                 <Icon size={24} color={colorIcon || "#3393ff"} />
             </button>

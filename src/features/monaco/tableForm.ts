@@ -63,7 +63,7 @@ export const TableFormConfigSchema = z.object({
         data: z.string(),
     }),
     links: z.object({
-        form_create: z.string(),
-        form_edit: z.string(),
-    }),
+        new_form: z.string().optional(),
+        form_edit: z.string().optional(),
+    }).optional(),
 });

@@ -30,7 +30,9 @@ const AdminPage = () => {
             <Tabs activeId={activeTab} onChangeActive={handleChangeTab} />
 
             <div hidden={activeTab !== "issues" && activeTab !== "images"} className="border border-solid border-b-[#B7C3D2]">
-                <FilesPanel />
+                {(activeTab === "issues" || activeTab === "images") && (
+                    <FilesPanel category={activeTab} />
+                )}
             </div>
             <div hidden={activeTab !== "text-editor"}>
                 <TextEditor />

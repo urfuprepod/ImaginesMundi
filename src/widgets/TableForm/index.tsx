@@ -16,19 +16,24 @@ const TableForm = ({ instanceId }: TableFormProps) => {
         return <p role="alert">Не удалось загрузить конфигурацию таблицы.</p>;
     if (isPending) return <p role="status">Загрузка конфигурации таблицы…</p>;
 
+    const createForm = data.forms?.new_form;
     const closeForm = () => setOpenForInstance(null);
 
     return (
         <div className="flex flex-col gap-4">
-            <TableFormHeader onAdd={() => setOpenForInstance(instanceId)} />
+            {createForm && (
+                <TableFormHeader onAdd={() => setOpenForInstance(instanceId)} />
+            )}
             <TableView config={data.table} />
-            <TableFormModal
-                key={instanceId}
-                config={data.form_create}
-                dataKey={tableDataQueryKey(data.table.actions.data)}
-                isOpen={openForInstance === instanceId}
-                onClose={closeForm}
-            />
+            {createForm && (
+                <TableFormModal
+                    key={instanceId}
+                    config={createForm}
+                    dataKey={tableDataQueryKey(data.table.actions.data)}
+                    isOpen={openForInstance === instanceId}
+                    onClose={closeForm}
+                />
+            )}
         </div>
     );
 };

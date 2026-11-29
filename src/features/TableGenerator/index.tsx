@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
     flexRender,
     getCoreRowModel,
@@ -17,6 +17,30 @@ type TableGeneratorProps = {
 };
 
 const TableGenerator = ({ columns, data }: TableGeneratorProps) => {
+    const tableRef = useRef<HTMLTableElement>(null);
+    const [measuredLayout, setMeasuredLayout] = useState<{
+        columns: TableFormConfig["columns"];
+        widths: number[];
+    }>();
+    const columnWidths = measuredLayout?.columns === columns ? measuredLayout.widths : undefined;
+    const hasRows = data.length > 0;
+
+    useLayoutEffect(() => {
+        if (!hasRows || columnWidths) return;
+
+        const headerCells = tableRef.current?.tHead?.rows[0]?.cells;
+        if (!headerCells?.length) return;
+
+        const widths = Array.from(headerCells, (cell) => cell.getBoundingClientRect().width);
+        const totalWidth = widths.reduce((sum, width) => sum + width, 0);
+        if (totalWidth === 0) return;
+
+        setMeasuredLayout({
+            columns,
+            widths: widths.map((width) => width / totalWidth * 100),
+        });
+    }, [columns, columnWidths, hasRows]);
+
     const columnDefs = useMemo<ColumnDef<RowData>[]>(() =>
         columns.map(({ id, label, settings }) => ({
             id,
@@ -33,15 +57,29 @@ const TableGenerator = ({ columns, data }: TableGeneratorProps) => {
     });
     const { rows } = table.getRowModel();
 
-    if (columns.length === 0) return <p>Колонки таблицы не настроены.</p>;
+    if (columns.length === 0) return <p className="text-paragraph">Колонки таблицы не настроены.</p>;
 
     return (
-        <Table>
-            <TableHeader className="bg-gg">
+        <Table
+            ref={tableRef}
+            className={`${columnWidths ? "table-fixed" : "table-auto"} border-collapse border-2 border-border/70 text-[length:var(--text-paragraph)] leading-normal font-medium wrap-anywhere text-text-primary`}
+        >
+            {columnWidths && (
+                <colgroup>
+                    {columns.map((column, index) => (
+                        <col key={column.id} style={{ width: `${columnWidths[index]}%` }} />
+                    ))}
+                </colgroup>
+            )}
+            <TableHeader className="border-b-2 border-border/70 bg-gg">
                 {table.getHeaderGroups().map(group => (
                     <TableRow key={group.id}>
                         {group.headers.map(header => (
-                            <TableHead key={header.id} scope="col">
+                            <TableHead
+                                key={header.id}
+                                scope="col"
+                                className="border-x border-border/40 px-6 py-5 text-center whitespace-normal"
+                            >
                                 {flexRender(header.column.columnDef.header, header.getContext())}
                             </TableHead>
                         ))}
@@ -50,9 +88,9 @@ const TableGenerator = ({ columns, data }: TableGeneratorProps) => {
             </TableHeader>
             <TableBody>
                 {rows.map(row => (
-                    <TableRow key={row.id}>
+                    <TableRow key={row.id} className="border-border/30">
                         {row.getVisibleCells().map(cell => (
-                            <TableCell key={cell.id}>
+                            <TableCell key={cell.id} className="border-x border-border/30 p-6 whitespace-normal">
                                 {flexRender(cell.column.columnDef.cell, cell.getContext())}
                             </TableCell>
                         ))}
@@ -60,7 +98,7 @@ const TableGenerator = ({ columns, data }: TableGeneratorProps) => {
                 ))}
                 {rows.length === 0 && (
                     <TableRow>
-                        <TableCell colSpan={columns.length}>Нет данных.</TableCell>
+                        <TableCell colSpan={columns.length} className="p-6 text-center">Нет данных.</TableCell>
                     </TableRow>
                 )}
             </TableBody>

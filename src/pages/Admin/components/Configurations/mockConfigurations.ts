@@ -1,3 +1,5 @@
+import { EntityConfig } from "@entities";
+
 export const configurationFolders = [
     {
         id: "home-folder",
@@ -50,6 +52,11 @@ export const configurationFolders = [
                     emptyMessage: "Выпуски пока не опубликованы",
                     pageSize: 12,
                 }, null, 2),
+            },
+            {
+                id: "issues",
+                name: "Выпуски (issues.json)",
+                content: JSON.stringify(EntityConfig.mockIssuesTableConfig, null, 2),
             },
         ],
     },

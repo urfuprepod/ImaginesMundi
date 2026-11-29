@@ -1,86 +1,73 @@
-import clsx from "clsx";
-import {
-    Boxes,
-    CircleChevronLeft,
-    CircleChevronRight,
-    X,
-} from "lucide-react";
-import FileSystemButton from "../FileSystemButton";
+import { Boxes, CircleChevronLeft, CircleChevronRight, X } from "lucide-react";
+import { useAdminFilesQuery } from "@entities";
 import { useAdminFiles } from "../../hooks";
+import FilesList from "../FilesList";
 import FilesUploadingButton from "../FilesUploadingButton";
+import FileSystemButton from "../FileSystemButton";
 
-const borderStyle = "border-b border-solid border-b-[#B7C3D2]";
+type Props = {
+    category: string;
+};
 
-const files: any[] = [];
-const FilesPanel = () => {
-    const isActiveIdLastOrFirst = () => {
-        const defaultValue = { last: false, first: true };
+const FilesPanel = ({ category }: Props) => {
+    const { data: files = [], isPending, isError } = useAdminFilesQuery(category);
+    const activeFilesId = useAdminFiles((state) => state.activeFilesId);
+    const makeFilesActive = useAdminFiles((state) => state.makeFilesActive);
+    const selectedIds = activeFilesId.filter((id) => files.some((file) => file.path === id));
+    const activeIndex = files.findIndex((file) => file.path === selectedIds[0]);
+    const previousFile = selectedIds.length === 1 ? files[activeIndex - 1] : undefined;
+    const nextFile = selectedIds.length < 2 ? files[activeIndex + 1] : undefined;
 
-        if (activeFilesId.length > 1) return { last: true, first: true };
-        if (activeFilesId.length === 0) return defaultValue;
-
-        const id = files.findIndex((el) => el.id === activeFilesId[0]);
-        if (id === 0) return defaultValue;
-        if (id === files.length - 1) return { last: true, first: false };
-        return defaultValue;
+    const selectPreviousFile = () => {
+        if (previousFile) {
+            makeFilesActive(previousFile.path);
+        }
     };
 
-    const handleNextElement = () => {
-        const activeIndex = files.findIndex((el) => el.id === activeFilesId[0]);
-        makeFilesActive(files[activeIndex + 1]?.id ?? []);
+    const selectNextFile = () => {
+        if (nextFile) {
+            makeFilesActive(nextFile.path);
+        }
     };
-
-    const handlePreviousElement = () => {
-        const activeIndex = files.findIndex((el) => el.id === activeFilesId[0]);
-        makeFilesActive(files[activeIndex - 1]?.id ?? []);
-    };
-
-    const handleDeleteFiles = async () => {
-        // TODO: вызвать удаление
-        makeFilesActive([]);
-    };
-
-    const handleChooseAllFiles = () => {
-        makeFilesActive(files.map((el) => el.id));
-    };
-
-    const { activeFilesId, makeFilesActive } = useAdminFiles();
-
-    const isNoActiveFile = activeFilesId.length === 0;
-    const config = isActiveIdLastOrFirst();
 
     return (
-        <div className={clsx(borderStyle, "px-6 py-4 flex gap-3")}>
-            <FileSystemButton
-                Icon={CircleChevronLeft}
-                hint="Предыдущий элемент"
-                isDisabled={config.first}
-                onClick={handlePreviousElement}
-            />
-            <FileSystemButton
-                Icon={CircleChevronRight}
-                hint="Следующий элемент"
-                isDisabled={config.last}
-                onClick={handleNextElement}
-            />
-
-            <FilesUploadingButton />
-
-            <FileSystemButton
-                Icon={X}
-                hint="Удалить файл(-ы)"
-                isDisabled={isNoActiveFile}
-                onClick={handleDeleteFiles}
-                colorIcon="red"
-            />
-
-            <FileSystemButton
-                Icon={Boxes}
-                hint="Выбрать все файлы"
-                isDisabled={files.length === 0}
-                onClick={handleChooseAllFiles}
-            />
-        </div>
+        <section aria-label={category === "images" ? "Изображения" : "Файлы выпусков"}>
+            <div className="flex gap-3 border-b border-solid border-b-[#B7C3D2] px-6 py-4">
+                <FileSystemButton
+                    Icon={CircleChevronLeft}
+                    hint="Предыдущий элемент"
+                    isDisabled={!previousFile}
+                    onClick={selectPreviousFile}
+                />
+                <FileSystemButton
+                    Icon={CircleChevronRight}
+                    hint="Следующий элемент"
+                    isDisabled={!nextFile}
+                    onClick={selectNextFile}
+                />
+                <FilesUploadingButton />
+                <FileSystemButton
+                    Icon={X}
+                    hint="Удалить файл(-ы)"
+                    isDisabled
+                    colorIcon="red"
+                />
+                <FileSystemButton
+                    Icon={Boxes}
+                    hint="Выбрать все файлы"
+                    isDisabled={files.length === 0}
+                    onClick={() => makeFilesActive(files.map((file) => file.path))}
+                />
+            </div>
+            <div className="py-6 px-8">
+                {isPending && <p role="status">Загрузка файлов…</p>}
+                {isError && <p role="alert">Не удалось загрузить файлы</p>}
+                {files.length > 0 && <FilesList files={files} />}
+                {!isPending && !isError && files.length === 0 && (
+                    <p>Файлов пока нет</p>
+                )}
+            </div>
+        </section>
     );
 };
 

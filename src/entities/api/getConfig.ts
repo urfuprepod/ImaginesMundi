@@ -1,13 +1,19 @@
 import type { FormConfig, TableFormConfig } from "../../features/monaco";
 
-const mockConfigs: ReadonlyMap<string, TableFormConfig | FormConfig> = new Map([
-    ["issues", {
-        title: "Выпуски",
-        type: "table_form",
-        columns: [{ label: "Название", id: "title" }],
-        actions: { data: "/api/issues" },
-        links: { form_create: "issue-create", form_edit: "issue-edit" },
-    }],
+export const mockIssuesTableConfig = {
+    title: "Выпуски",
+    type: "table_form",
+    columns: [
+        { label: "Название", id: "title" },
+        { label: "Описание", id: "description" },
+        { label: "Авторы", id: "authors", settings: { type: "array", template: "" } },
+    ],
+    actions: { data: "/api/issues" },
+    links: { new_form: "issue-create", form_edit: "issue-edit" },
+} satisfies TableFormConfig;
+
+const mockConfigs = new Map<string, TableFormConfig | FormConfig>([
+    ["issues", mockIssuesTableConfig],
     ["issue-create", {
         title: "Добавить выпуск",
         type: "form",

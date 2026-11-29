@@ -1,17 +1,20 @@
-import React from "react";
 import { GRID_CLASSNAME } from "../../constants";
+import type { AdminFile } from "@entities";
 import FileItem from "../FileItem";
 
-// ПОЛУЧАТЬ СПИСОК ИЗ TANSTACK
-const data: any[] = [];
+type Props = {
+    files: AdminFile[];
+};
 
-const FilesList = () => {
+const FilesList = ({ files }: Props) => {
     return (
-        <div className={GRID_CLASSNAME}>
-            {data.map((file) => (
-                <FileItem key={file.id} file={file} />
+        <ul className={GRID_CLASSNAME} aria-label="Файлы">
+            {files.map((file) => (
+                <li key={file.path} className="min-w-0">
+                    <FileItem file={file} />
+                </li>
             ))}
-        </div>
+        </ul>
     );
 };
 
