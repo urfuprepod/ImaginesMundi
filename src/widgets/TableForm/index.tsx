@@ -5,7 +5,7 @@ import { useAuthStore } from "@shared";
 import TableView, { tableDataQueryKey } from "../TableView";
 import TableFormHeader from "./TableFormHeader";
 import TableFormModal from "./TableFormModal";
-import { closeButtonClassName } from "./constants";
+import { editButtonClassName } from "./constants";
 import { useTableFormConfig } from "./useTableFormConfig";
 
 type TableFormProps = {
@@ -54,7 +54,7 @@ const TableForm = ({ instanceId }: TableFormProps) => {
                 type="button"
                 aria-label="Редактировать"
                 title="Редактировать"
-                className={closeButtonClassName}
+                className={editButtonClassName}
                 onClick={() => setEditSelection({ instanceId, id, row })}
             >
                 <Pencil size={20} aria-hidden="true" />

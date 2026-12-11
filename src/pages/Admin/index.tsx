@@ -2,6 +2,7 @@ import { useLocation, useSearchParams } from "react-router-dom";
 import { Configurations, FilesPanel, Tabs, TextEditor } from "./components";
 import { useAdminFiles } from "./hooks";
 import { useEffect } from "react";
+import { TableForm } from "@widgets";
 import { TABS, type AdminTab } from "./components/Tabs";
 
 const AdminPage = () => {
@@ -34,6 +35,7 @@ const AdminPage = () => {
                     <FilesPanel category={activeTab} />
                 )}
             </div>
+            {activeTab === "authors" && <TableForm instanceId="authors" />}
             <div hidden={activeTab !== "text-editor"}>
                 <TextEditor />
             </div>

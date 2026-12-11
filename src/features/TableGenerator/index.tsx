@@ -8,9 +8,12 @@ import {
 } from "@tanstack/react-table";
 import type { TableFormConfig } from "../monaco";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@shared";
+import { cn } from "@utils";
 import TableCellContent from "./TableCell";
 
 export type RowData = Record<string, unknown>;
+
+const rowActionsColumnId = "__row_actions";
 
 type TableGeneratorProps = {
     columns: TableFormConfig["columns"];
@@ -29,7 +32,7 @@ const TableGenerator = ({ columns, data, renderRowActions }: TableGeneratorProps
 
         if (renderRowActions) {
             definitions.push({
-                id: "__row_actions",
+                id: rowActionsColumnId,
                 header: "Действия",
                 cell: ({ row }) => renderRowActions(row.original),
             });
@@ -71,49 +74,60 @@ const TableGenerator = ({ columns, data, renderRowActions }: TableGeneratorProps
     if (columns.length === 0) return <p className="text-paragraph">Колонки таблицы не настроены.</p>;
 
     return (
-        <Table
-            ref={tableRef}
-            className={`${columnWidths ? "table-fixed" : "table-auto"} border-collapse border-2 border-border/70 text-[length:var(--text-paragraph)] leading-normal font-medium wrap-anywhere text-text-primary`}
-        >
-            {columnWidths && (
-                <colgroup>
-                    {table.getAllLeafColumns().map((column, index) => (
-                        <col key={column.id} style={{ width: `${columnWidths[index]}%` }} />
-                    ))}
-                </colgroup>
-            )}
-            <TableHeader className="border-b-2 border-border/70 bg-gg">
-                {table.getHeaderGroups().map(group => (
-                    <TableRow key={group.id}>
-                        {group.headers.map(header => (
-                            <TableHead
-                                key={header.id}
-                                scope="col"
-                                className="border-x border-border/40 px-6 py-5 text-center whitespace-normal"
-                            >
-                                {flexRender(header.column.columnDef.header, header.getContext())}
-                            </TableHead>
+        <div className="overflow-hidden rounded-lg border-2 border-border/70 bg-white">
+            <Table
+                ref={tableRef}
+                className={`${columnWidths ? "table-fixed" : "table-auto"} border-collapse text-[length:var(--text-paragraph)] leading-normal font-medium wrap-anywhere text-text-primary`}
+            >
+                {columnWidths && (
+                    <colgroup>
+                        {table.getAllLeafColumns().map((column, index) => (
+                            <col key={column.id} style={{ width: `${columnWidths[index]}%` }} />
                         ))}
-                    </TableRow>
-                ))}
-            </TableHeader>
-            <TableBody>
-                {rows.map(row => (
-                    <TableRow key={row.id} className="border-border/30">
-                        {row.getVisibleCells().map(cell => (
-                            <TableCell key={cell.id} className="border-x border-border/30 p-6 whitespace-normal">
-                                {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                            </TableCell>
-                        ))}
-                    </TableRow>
-                ))}
-                {rows.length === 0 && (
-                    <TableRow>
-                        <TableCell colSpan={columnDefs.length} className="p-6 text-center">Нет данных.</TableCell>
-                    </TableRow>
+                    </colgroup>
                 )}
-            </TableBody>
-        </Table>
+                <TableHeader className="border-b-2 border-border/70 bg-gg">
+                    {table.getHeaderGroups().map(group => (
+                        <TableRow key={group.id} className="hover:bg-gg">
+                            {group.headers.map(header => (
+                                <TableHead
+                                    key={header.id}
+                                    scope="col"
+                                    className={cn(
+                                        "border-x border-border/40 px-5 py-3 text-left font-semibold whitespace-normal first:border-l-0 last:border-r-0",
+                                        header.column.id === rowActionsColumnId && "w-[9rem] px-3 text-center",
+                                    )}
+                                >
+                                    {flexRender(header.column.columnDef.header, header.getContext())}
+                                </TableHead>
+                            ))}
+                        </TableRow>
+                    ))}
+                </TableHeader>
+                <TableBody>
+                    {rows.map(row => (
+                        <TableRow key={row.id} className="border-border/30 hover:bg-gg/70">
+                            {row.getVisibleCells().map(cell => (
+                                <TableCell
+                                    key={cell.id}
+                                    className={cn(
+                                        "border-x border-border/30 px-5 py-3 whitespace-normal first:border-l-0 last:border-r-0",
+                                        cell.column.id === rowActionsColumnId && "px-3 py-1 text-center",
+                                    )}
+                                >
+                                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                                </TableCell>
+                            ))}
+                        </TableRow>
+                    ))}
+                    {rows.length === 0 && (
+                        <TableRow className="hover:bg-white">
+                            <TableCell colSpan={columnDefs.length} className="p-6 text-center">Нет данных.</TableCell>
+                        </TableRow>
+                    )}
+                </TableBody>
+            </Table>
+        </div>
     );
 };
 

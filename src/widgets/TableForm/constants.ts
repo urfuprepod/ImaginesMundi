@@ -1,7 +1,12 @@
 export const addButtonClassName = `
     inline-flex cursor-pointer items-center gap-2 rounded-md border
-    border-border/20 bg-white px-4 py-2 text-paragraph font-medium text-text-primary
-    hover:bg-gg focus-visible:outline-2 focus-visible:outline-link
+    border-primary bg-primary px-4 py-2 text-paragraph font-semibold text-router-surface
+    hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link
+`;
+
+export const editButtonClassName = `
+    inline-flex cursor-pointer items-center justify-center rounded-md p-2 text-text-primary
+    hover:bg-primary/15 focus-visible:outline-2 focus-visible:outline-link
 `;
 
 export const modalClassName = `

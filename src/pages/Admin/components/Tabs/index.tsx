@@ -2,6 +2,7 @@ import TabItem from "../TabItem";
 
 export const TABS = [
     { label: "Выпуски", value: "issues" },
+    { label: "Авторы", value: "authors" },
     { label: "Изображения", value: "images" },
     { label: "Текстовый редактор", value: "text-editor" },
     { label: "Конфигурации", value: "configurations" },

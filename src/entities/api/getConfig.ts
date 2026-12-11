@@ -1,5 +1,8 @@
 import type { FormConfig, TableFormConfig } from "@features";
 
+const tableEndpoint = (resource: string) => `/api/${resource}`;
+const issuesEndpoint = tableEndpoint("issues");
+
 export const mockIssuesTableConfig = {
     title: "Выпуски",
     type: "table_form",
@@ -8,23 +11,29 @@ export const mockIssuesTableConfig = {
         { label: "Описание", id: "description" },
         { label: "Авторы", id: "authors", settings: { type: "array", template: "" } },
     ],
-    actions: { data: "/api/issues" },
+    actions: { data: issuesEndpoint },
     links: { new_form: "issue-create", form_edit: "issue-edit" },
 } satisfies TableFormConfig;
 
 const mockConfigs = new Map<string, TableFormConfig | FormConfig>([
     ["issues", mockIssuesTableConfig],
+    ["authors", {
+        title: "Авторы",
+        type: "table_form",
+        columns: [{ label: "Имя", id: "name" }],
+        actions: { data: tableEndpoint("authors") },
+    }],
     ["issue-create", {
         title: "Добавить выпуск",
         type: "form",
         fields: [{ required: true, label: "Название", type: "text", name: "title" }],
-        actions: [{ text: "Создать", type: "submit", method: "PUT", link: "/api/issues" }],
+        actions: [{ text: "Создать", type: "submit", method: "PUT", link: issuesEndpoint }],
     }],
     ["issue-edit", {
         title: "Редактировать выпуск",
         type: "form",
         fields: [{ required: true, label: "Название", type: "text", name: "title" }],
-        actions: [{ text: "Сохранить", type: "submit", method: "PATCH", link: "/api/issues/{id}" }],
+        actions: [{ text: "Сохранить", type: "submit", method: "PATCH", link: `${issuesEndpoint}/{id}` }],
     }],
 ]);
 
