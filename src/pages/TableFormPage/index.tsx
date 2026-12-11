@@ -1,5 +1,5 @@
 import { useLocation } from "react-router-dom";
-import TableForm from "../../widgets/TableForm";
+import { TableForm } from "@widgets";
 
 const TableFormPage = () => {
     const { pathname } = useLocation();

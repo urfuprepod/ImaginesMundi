@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { getConfig } from "../../entities/api";
-import { FormConfigSchema, TableFormConfigSchema } from "../../features/monaco";
-import type { FormConfig, TableFormConfig } from "../../features/monaco";
+import { getConfig } from "@entities";
+import { FormConfigSchema, TableFormConfigSchema, type FormConfig, type TableFormConfig } from "@features";
 
 type LinkedForms = {
     [Key in keyof NonNullable<TableFormConfig["links"]>]?: FormConfig;

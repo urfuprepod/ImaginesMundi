@@ -26,6 +26,7 @@
             "@shared": ["./src/shared"],
             "@entities": ["./src/entities"],
             "@pages": ["./src/pages"],
+            "@widgets": ["./src/widgets"],
             "@utils": ["./src/utils"],
             "@store": ["./src/store"],
             "@types": ["./src/types"],

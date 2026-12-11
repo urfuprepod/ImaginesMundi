@@ -1,4 +1,4 @@
-import type { FormConfig, TableFormConfig } from "../../features/monaco";
+import type { FormConfig, TableFormConfig } from "@features";
 
 export const mockIssuesTableConfig = {
     title: "Выпуски",

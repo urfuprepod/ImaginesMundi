@@ -122,3 +122,8 @@ body {
 
     --animate-rotating-cloud: rotating-cloud 10s ease-in-out infinite;
 }
+
+
+.tox-statusbar__branding {
+    display: none !important;
+}

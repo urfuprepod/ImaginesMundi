@@ -1,9 +1,8 @@
 import type { QueryKey } from "@tanstack/react-query";
 import { X } from "lucide-react";
 import Modal from "react-modal";
-import { FormGenerator } from "../../features";
-import type { FormConfig } from "../../features/monaco";
-import Typography from "../../shared/Typography";
+import { FormGenerator, type FormConfig, type FormValues } from "@features";
+import { Typography } from "@shared";
 import { modalClassName, closeButtonClassName } from "./constants";
 
 type TableFormModalProps = {
@@ -11,9 +10,10 @@ type TableFormModalProps = {
     dataKey: QueryKey;
     isOpen: boolean;
     onClose: () => void;
+    defaultValues?: FormValues;
 };
 
-const TableFormModal = ({ config, dataKey, isOpen, onClose }: TableFormModalProps) => (
+const TableFormModal = ({ config, dataKey, isOpen, onClose, defaultValues }: TableFormModalProps) => (
     <Modal
         isOpen={isOpen}
         contentLabel={config.title}
@@ -34,7 +34,7 @@ const TableFormModal = ({ config, dataKey, isOpen, onClose }: TableFormModalProp
                 <X size={20} aria-hidden="true" />
             </button>
         </div>
-        <FormGenerator config={config} onSubmit={onClose} dataKey={dataKey} />
+        <FormGenerator config={config} onSubmit={onClose} dataKey={dataKey} defaultValues={defaultValues} />
     </Modal>
 );
 

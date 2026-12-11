@@ -1,35 +1,10 @@
 import Editor, { type BeforeMount } from "@monaco-editor/react";
-import type { TreeItem } from "@shared";
-import { useConfiguration } from "@store";
-import { useMemo, useState } from "react";
+
+import { useState } from "react";
 import type { IFile } from "@types";
 
 const JsonEditorWithFolders = () => {
     const files: IFile[] = [];
-
-    const filesToTree = useMemo<TreeItem[]>(() => {
-        const filesTreeMap = new Map<string, TreeItem>();
-        files.forEach(({ id, name, folderName }) => {
-            const parsedToTree = { id: String(id), title: name };
-            const current = filesTreeMap.get(folderName);
-            if (current) {
-                filesTreeMap.set(folderName, {
-                    ...current,
-                    children: (current.children ?? []).concat(parsedToTree),
-                });
-            } else {
-                filesTreeMap.set(folderName, {
-                    id: String(filesTreeMap.size),
-                    title: folderName,
-                    children: [parsedToTree],
-                });
-            }
-        });
-
-        return Array.from(filesTreeMap.values());
-    }, [files]);
-
-    const { activeConfig } = useConfiguration();
 
     const [value, setValue] = useState('{\n  "name": "John"\n}');
 

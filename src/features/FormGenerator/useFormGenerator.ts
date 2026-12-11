@@ -1,17 +1,17 @@
 import { useRef } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { QueryKey } from "@tanstack/react-query";
-import axios from "axios";
 import { useForm } from "react-hook-form";
+import { apiClient } from "@shared";
 import type { FormAction, FormValues } from "./types";
 
-const useFormGenerator = (onSubmit: () => void, dataKey: QueryKey) => {
-    const form = useForm<FormValues>();
+const useFormGenerator = (onSubmit: () => void, dataKey: QueryKey, defaultValues?: FormValues) => {
+    const form = useForm<FormValues>({ defaultValues });
     const queryClient = useQueryClient();
     const isHandlingAction = useRef(false);
     const { mutateAsync, reset, isError } = useMutation({
         mutationFn: ({ action, values }: { action: FormAction; values: FormValues }) =>
-            axios.request({ method: action.method, url: action.link, data: values }),
+            apiClient.request({ method: action.method, url: action.link, data: values }),
     });
     const { isSubmitting } = form.formState;
 

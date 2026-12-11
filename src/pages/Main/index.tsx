@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import type { HomeSectionConfig } from "../../features/monaco";
+import type { HomeSectionConfig } from "@features";
 import MagazineCollections from "./components/MagazineCollections";
 import MagazineInfo from "./components/MagazineInfo";
 import MagazineSeries from "./components/MagazineSeries";

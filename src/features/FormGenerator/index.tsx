@@ -4,15 +4,17 @@ import type { FormConfig } from "../monaco";
 import FormField from "./FormField";
 import Footer from "./Footer";
 import useFormGenerator from "./useFormGenerator";
+import type { FormValues } from "./types";
 
 type FormGeneratorProps = {
     config: FormConfig;
     onSubmit: () => void;
     dataKey: QueryKey;
+    defaultValues?: FormValues;
 };
 
-const FormGenerator = ({ config, onSubmit, dataKey }: FormGeneratorProps) => {
-    const { form, isSubmitting, isError, handleAction } = useFormGenerator(onSubmit, dataKey);
+const FormGenerator = ({ config, onSubmit, dataKey, defaultValues }: FormGeneratorProps) => {
+    const { form, isSubmitting, isError, handleAction } = useFormGenerator(onSubmit, dataKey, defaultValues);
 
     return (
         <FormProvider {...form}>

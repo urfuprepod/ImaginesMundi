@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { NavLink } from "react-router-dom";
-import type { RouterConfig } from "../../features/monaco";
+import type { RouterConfig } from "@features";
 import {
     HEADER_NAVIGATION_STYLES,
     HEADER_NAVIGATION_LIST_STYLES,

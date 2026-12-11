@@ -1,5 +1,5 @@
 ﻿import type { ComponentProps } from "react";
-import { cn } from "@/utils/cn";
+import { cn } from "@utils";
 
 const Table = ({ className, ...props }: ComponentProps<"table">) => {
   return (

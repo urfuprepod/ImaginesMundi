@@ -1,4 +1,4 @@
-import type { RouterConfig } from "../features/monaco";
+import type { RouterConfig } from "@features";
 
 export const mockRouterConfig = [
     { label: "Главная", path: "/", type: "Main" },

@@ -1,6 +1,6 @@
 import { callWarning, isObject } from "@utils";
 import z from "zod";
-import { BaseSchema, PartnerSchema } from "@/features/monaco";
+import { BaseSchema, PartnerSchema } from "@features";
 
 const POINTS = ["partners", "redactor", "content", "magazines"] as const;
 

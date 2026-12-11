@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
-import { StoredFileSchema } from "../../features/monaco/storedFile";
+import { apiClient } from "@shared";
+import { StoredFileSchema } from "@features";
 import { mockAdminImages } from "../api/mockAdminImages";
 
 export type AdminFile = ReturnType<typeof StoredFileSchema.parse>;
@@ -13,7 +13,7 @@ export const useAdminFilesQuery = (categoryId: string) =>
                 return mockAdminImages;
             }
 
-            const { data } = await axios.get<unknown>("/api/files", {
+            const { data } = await apiClient.get<unknown>("/api/files", {
                 params: { categoryId },
                 signal,
             });

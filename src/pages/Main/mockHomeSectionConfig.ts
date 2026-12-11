@@ -1,4 +1,4 @@
-import type { HomeSectionConfig } from "../../features/monaco";
+import type { HomeSectionConfig } from "@features";
 
 export const mockHomeSectionConfig: HomeSectionConfig = [
     { type: "partners", order: 1, flex: 1 },

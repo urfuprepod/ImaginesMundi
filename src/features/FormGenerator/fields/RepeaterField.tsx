@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { useFieldArray, useFormContext, useFormState } from "react-hook-form";
-import { FieldLegend, FieldSet } from "@/shared/ui/field";
+import { FieldLegend, FieldSet } from "@shared";
 import FormField from "../FormField";
 import type { FieldConfigOf, FormValues } from "../types";
 

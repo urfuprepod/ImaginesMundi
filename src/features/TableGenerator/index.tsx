@@ -1,4 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import {
     flexRender,
     getCoreRowModel,
@@ -6,23 +7,42 @@ import {
     type ColumnDef,
 } from "@tanstack/react-table";
 import type { TableFormConfig } from "../monaco";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../../shared/ui/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@shared";
 import TableCellContent from "./TableCell";
 
-type RowData = Record<string, unknown>;
+export type RowData = Record<string, unknown>;
 
 type TableGeneratorProps = {
     columns: TableFormConfig["columns"];
     data: RowData[];
+    renderRowActions?: (row: RowData) => ReactNode;
 };
 
-const TableGenerator = ({ columns, data }: TableGeneratorProps) => {
+const TableGenerator = ({ columns, data, renderRowActions }: TableGeneratorProps) => {
+    const columnDefs = useMemo(() => {
+        const definitions: ColumnDef<RowData>[] = columns.map(({ id, label, settings }) => ({
+            id,
+            header: label,
+            accessorFn: row => row[id],
+            cell: ({ getValue }) => <TableCellContent value={getValue()} settings={settings} />,
+        }));
+
+        if (renderRowActions) {
+            definitions.push({
+                id: "__row_actions",
+                header: "Действия",
+                cell: ({ row }) => renderRowActions(row.original),
+            });
+        }
+
+        return definitions;
+    }, [columns, renderRowActions]);
     const tableRef = useRef<HTMLTableElement>(null);
     const [measuredLayout, setMeasuredLayout] = useState<{
-        columns: TableFormConfig["columns"];
+        columns: ColumnDef<RowData>[];
         widths: number[];
     }>();
-    const columnWidths = measuredLayout?.columns === columns ? measuredLayout.widths : undefined;
+    const columnWidths = measuredLayout?.columns === columnDefs ? measuredLayout.widths : undefined;
     const hasRows = data.length > 0;
 
     useLayoutEffect(() => {
@@ -36,19 +56,10 @@ const TableGenerator = ({ columns, data }: TableGeneratorProps) => {
         if (totalWidth === 0) return;
 
         setMeasuredLayout({
-            columns,
+            columns: columnDefs,
             widths: widths.map((width) => width / totalWidth * 100),
         });
-    }, [columns, columnWidths, hasRows]);
-
-    const columnDefs = useMemo<ColumnDef<RowData>[]>(() =>
-        columns.map(({ id, label, settings }) => ({
-            id,
-            header: label,
-            accessorFn: row => row[id],
-            cell: ({ getValue }) => <TableCellContent value={getValue()} settings={settings} />,
-        })),
-    [columns]);
+    }, [columnDefs, columnWidths, hasRows]);
 
     const table = useReactTable({
         columns: columnDefs,
@@ -66,7 +77,7 @@ const TableGenerator = ({ columns, data }: TableGeneratorProps) => {
         >
             {columnWidths && (
                 <colgroup>
-                    {columns.map((column, index) => (
+                    {table.getAllLeafColumns().map((column, index) => (
                         <col key={column.id} style={{ width: `${columnWidths[index]}%` }} />
                     ))}
                 </colgroup>
@@ -98,7 +109,7 @@ const TableGenerator = ({ columns, data }: TableGeneratorProps) => {
                 ))}
                 {rows.length === 0 && (
                     <TableRow>
-                        <TableCell colSpan={columns.length} className="p-6 text-center">Нет данных.</TableCell>
+                        <TableCell colSpan={columnDefs.length} className="p-6 text-center">Нет данных.</TableCell>
                     </TableRow>
                 )}
             </TableBody>

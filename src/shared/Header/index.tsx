@@ -1,6 +1,6 @@
 import HeaderContent from './HeaderContent'
 import HeaderNavigation from "./HeaderNavigation";
-import type { RouterConfig } from "../../features/monaco";
+import type { RouterConfig } from "@features";
 import {
     HEADER_WAVE_STYLES,
     HEADER_WAVE_SVG_STYLES,
